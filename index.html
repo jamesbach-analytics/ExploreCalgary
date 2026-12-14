@@ -108,22 +108,22 @@
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Sections">
-    <button class="tab active" data-tab="food" role="tab" aria-selected="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M20 3c-2 0-3 2-3 5s1 4 3 4v9"/></svg>
-      <span class="lbl">Eats</span>
-    </button>
-    <button class="tab" data-tab="nav" role="tab" aria-selected="false">
+    <button class="tab active" data-tab="nav" role="tab" aria-selected="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="13" cy="4" r="1.8"/><path d="M9 21l2-6-3-2 1-5 4 2 3 1M11 15l-2 6M13 13l2 3 3 1"/></svg>
       <span class="lbl">+15 Skywalk</span>
+    </button>
+    <button class="tab" data-tab="food" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M20 3c-2 0-3 2-3 5s1 4 3 4v9"/></svg>
+      <span class="lbl">Eats</span>
     </button>
   </nav>
 
   <div class="stage">
     <div class="loader" id="loader"><div class="spinner"></div><span>Loading map&hellip;</span></div>
-    <iframe class="frame active" id="frame-food" title="Calgary Eats map" allow="geolocation"></iframe>
-    <iframe class="frame" id="frame-nav" title="Calgary +15 Skywalk navigation" allow="geolocation"></iframe>
+    <iframe class="frame active" id="frame-nav" title="Calgary +15 Skywalk navigation" allow="geolocation"></iframe>
+    <iframe class="frame" id="frame-food" title="Calgary Eats map" allow="geolocation"></iframe>
   </div>
 
   <footer class="credit-bar">
@@ -146,13 +146,14 @@
       for(var i=0;i<len;i++) bytes[i]=bin.charCodeAt(i);
       return URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=utf-8'}));
     }
+    var DEFAULT_TAB='nav';            // which tab opens first
     var srcs={food:'src-food',nav:'src-nav'};
     var frames={food:document.getElementById('frame-food'),nav:document.getElementById('frame-nav')};
     var loaded={food:false,nav:false};
     var loader=document.getElementById('loader');
     function load(tab){
       if(loaded[tab]) return; loaded[tab]=true;
-      if(tab==='food'){ frames.food.addEventListener('load',function(){loader.classList.add('hide');},{once:true}); }
+      if(tab===DEFAULT_TAB){ frames[tab].addEventListener('load',function(){loader.classList.add('hide');},{once:true}); }
       frames[tab].src=b64ToUrl(srcs[tab]);
     }
     function show(tab){
@@ -164,7 +165,7 @@
       load(tab);
     }
     document.querySelectorAll('.tab').forEach(function(b){ b.addEventListener('click',function(){show(b.dataset.tab);}); });
-    load('food');
+    load(DEFAULT_TAB);
   })();
   </script>
 </body>
